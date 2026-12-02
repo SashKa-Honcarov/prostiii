@@ -254,12 +254,11 @@ yesBtn.addEventListener('click', () => {
 
 document.getElementById('sendTgBtn').addEventListener('click', () => {
   const encodedText = encodeURIComponent(TG_MESSAGE);
-  const cleanUser = TG_USERNAME.replace('@', '').trim();
-  const appUrl = `tg://resolve?domain=${cleanUser}&text=${encodedText}`;
-  const fallbackUrl = `https://t.me/${cleanUser}?text=${encodedText}`;
+  const appShareUrl = `tg://msg?text=${encodedText}`;
+  const webShareUrl = `https://t.me/share/url?text=${encodedText}`;
 
-  window.location.href = appUrl;
+  window.location.href = appShareUrl;
   setTimeout(() => {
-    window.location.href = fallbackUrl;
+    window.location.href = webShareUrl;
   }, 1200);
 });
