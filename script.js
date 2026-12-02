@@ -1,4 +1,3 @@
-const TG_USERNAME = 'твой_ник';
 const TG_MESSAGE = 'Ладно, я посмотрела твой сайт. Давай без детского сада, я согласна 🙂';
 
 const TOTAL_STEPS = 6;
@@ -253,12 +252,6 @@ yesBtn.addEventListener('click', () => {
 });
 
 document.getElementById('sendTgBtn').addEventListener('click', () => {
-  const encodedText = encodeURIComponent(TG_MESSAGE);
-  const appShareUrl = `tg://msg?text=${encodedText}`;
-  const webShareUrl = `https://t.me/share/url?text=${encodedText}`;
-
-  window.location.href = appShareUrl;
-  setTimeout(() => {
-    window.location.href = webShareUrl;
-  }, 1200);
+  const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(' ')}&text=${encodeURIComponent(TG_MESSAGE)}`;
+  window.open(shareUrl, '_blank', 'noopener,noreferrer');
 });
