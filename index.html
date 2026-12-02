@@ -1,111 +1,123 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Без лишней хуйни ✨</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Надо поговорить. Серьезно.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="floating-bg" id="floatingBg"></div>
-
-  <button class="music-btn" id="musicBtn" aria-label="Музыка">
-    <span id="musicIcon">🔇</span>
-    <span class="music-label" id="musicLabel">Включить музыку</span>
-  </button>
-
-  <main class="container">
-    <div class="progress-wrapper">
-      <div class="progress-bar" id="progressBar"></div>
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
     </div>
 
-    <section class="card active" id="step1">
-      <div class="emoji-bounce">🚬👀</div>
-      <h1>Привет. Без ванильной хуйни</h1>
-      <p>Я собрал эту штуку чисто чтобы сказать, как есть. Без соплей и банальщины. Нажми кнопку, если не лень заглянуть.</p>
-      <button class="envelope-btn" id="openEnvelope">
-        <span class="env-icon">💌</span>
-        <span>Открыть</span>
-      </button>
-    </section>
-
-    <section class="card" id="step2">
-      <div class="emoji-pulse">🤦‍♂️💥</div>
-      <h2>Я реально проебался</h2>
-      <p>Мне пиздец как стыдно за то, что я сделал и как себя повёл. Поступил хуёво, и это полностью мой косяк.</p>
-      <p class="sub-hint">Потыкай в кота, пусть хоть он немного разрядит обстановку:</p>
-      <div class="pet-area" id="petArea">
-        <div class="cat-avatar" id="catAvatar">😼</div>
-        <div class="love-meter">
-          <div class="love-fill" id="loveFill"></div>
+    <main class="container">
+        <div class="progress-wrapper">
+            <div class="progress-bar" id="progressBar"></div>
         </div>
-        <span class="love-text" id="loveText">Снятие напряжения: 0%</span>
-      </div>
-      <button class="btn primary hidden" id="nextToStep3">Дальше</button>
-    </section>
 
-    <section class="card" id="step3">
-      <div class="emoji-bounce">🫧🔥</div>
-      <h2>Лопни весь этот бред</h2>
-      <p>Нажимай на шарики, чтобы оставить весь негатив и ту ссору позади:</p>
-      <div class="bubbles-grid" id="bubblesGrid">
-        <button class="bubble">Мой тупняк</button>
-        <button class="bubble">Жёсткая ссора</button>
-        <button class="bubble">Кривые слова</button>
-        <button class="bubble">Недопонимание</button>
-        <button class="bubble">Детский сад</button>
-        <button class="bubble">Нервы в хлам</button>
-      </div>
-      <p class="counter-text" id="bubbleCounter">Осталось лопнуть: 6</p>
-      <button class="btn primary hidden" id="nextToStep4">Готово, дальше</button>
-    </section>
+        <section class="step active" id="step0">
+            <div class="badge">ЧЕСТНЫЙ РАЗГОВОР</div>
+            <h1>Короче. Хватит страдать херней.</h1>
+            <p class="subtitle">Я знаю, что я редкий мудак. Давно знакомы, крутили непонятно что, я морозился, творил дичь, уходил, возвращался. Но сейчас без приколов — пройди 5 этапов, мне реально есть что сказать.</p>
+            <button class="btn primary-btn" onclick="nextStep(1)">Ладно, погнали</button>
+        </section>
 
-    <section class="card" id="step4">
-      <div class="emoji-pulse">🎲🍿</div>
-      <h2>Если вдруг захочешь пересечься</h2>
-      <p>Открой карточки — чисто по-человечески, без наигранной херни:</p>
-      <div class="coupons-list">
-        <div class="coupon" onclick="flipCoupon(this)">
-          <div class="coupon-front">🃏 Карточка #1</div>
-          <div class="coupon-back">Пойти попить кофе или взять чего-нибудь вкусного и спокойно поговорить без крика</div>
-        </div>
-        <div class="coupon" onclick="flipCoupon(this)">
-          <div class="coupon-front">🃏 Карточка #2</div>
-          <div class="coupon-back">Просто погулять вечером без напряга и лишних мозгоёбов</div>
-        </div>
-        <div class="coupon" onclick="flipCoupon(this)">
-          <div class="coupon-front">🃏 Карточка #3</div>
-          <div class="coupon-back">Никакого давления — если не хочется, так и скажи</div>
-        </div>
-      </div>
-      <button class="btn primary hidden" id="nextToStep5">К главному</button>
-    </section>
+        <section class="step" id="step1">
+            <div class="step-tag">Этап 1 / 6 — Хронология пиздеца</div>
+            <h2>Расставь наши «этапы» по порядку</h2>
+            <p class="desc">Нажимай на плашки в правильной последовательности, как всё было на самом деле.</p>
+            <div class="timeline-slots" id="timelineSlots">
+                <div class="slot" data-index="0">1. Сначала...</div>
+                <div class="slot" data-index="1">2. Потом...</div>
+                <div class="slot" data-index="2">3. Дальше...</div>
+                <div class="slot" data-index="3">4. И вот недавно...</div>
+            </div>
+            <div class="timeline-options" id="timelineOptions"></div>
+            <p class="feedback-text" id="step1Feedback"></p>
+            <button class="btn primary-btn hidden" id="step1Next" onclick="nextStep(2)">Дальше</button>
+        </section>
 
-    <section class="card" id="step5">
-      <div class="emoji-bounce">🧸➡️🤝</div>
-      <h2>Хватит этого детского сада</h2>
-      <p>Раньше ты хотела, а я тупил и не хотел, а после такой жёсткой ссоры я вообще не уверен, что тебе это ещё надо и что ты чего-то захочешь.</p>
-      <p class="question-highlight">Может, завяжем с детским садом и попробуем начать встречаться по-нормальному, если ты вообще не против?</p>
-      
-      <div class="choice-zone" id="choiceZone">
-        <button class="btn yes-btn" id="yesBtn">Да, давай</button>
-        <button class="btn no-btn" id="noBtn">Нет</button>
-      </div>
-      <p class="tease-text" id="teaseText"></p>
-    </section>
+        <section class="step" id="step2">
+            <div class="step-tag">Этап 2 / 6 — Уборка в голове</div>
+            <h2>Выкинь лишнее из моей башки</h2>
+            <p class="desc">Потапай по всем старым отмазкам и хуйне, которой я раньше занимался, чтобы окончательно их уничтожить.</p>
+            <div class="trash-grid" id="trashGrid"></div>
+            <p class="feedback-text" id="step2Feedback">Осталось добить: <span id="trashCount">6</span></p>
+            <button class="btn primary-btn hidden" id="step2Next" onclick="nextStep(3)">Всё вычистили, го дальше</button>
+        </section>
 
-    <section class="card" id="step6">
-      <div class="emoji-bounce">😮‍💨💖🔥</div>
-      <h2>Ну охренеть, я даже не верил</h2>
-      <p>Честно, думал, ты меня пошлёшь после такого. Спасибо, что дала шанс. Нажми кнопку ниже, чтобы сразу кинуть мне ответ в телегу:</p>
-      <button class="btn tg-btn" id="sendTgBtn">Отправить ответ в Telegram ✈️</button>
-      <div class="final-hearts">💖🔥✨🖤🍻💞</div>
-    </section>
-  </main>
+        <section class="step" id="step3">
+            <div class="step-tag">Этап 3 / 6 — Проверка нервов</div>
+            <h2>Выбери, кто я после того последнего залета</h2>
+            <p class="desc">Когда я сказал, что ты не нужна, свалил к другой, меня там бортанули и я приперся обратно. Жми честно, я не обижусь.</p>
+            <div class="roast-buttons" id="roastButtons">
+                <button class="roast-btn" onclick="selectRoast(this, 'По факту. Сам в ахуе от себя, но исправляюсь.')">Конченый долбоеб</button>
+                <button class="roast-btn" onclick="selectRoast(this, 'Заслуженно. Спасибо, что вообще не послала нахуй тогда.')">Редкий мудак</button>
+                <button class="roast-btn" onclick="selectRoast(this, 'Да, мозгов тогда не было. Сейчас включил.')">Клоун года</button>
+                <button class="roast-btn" onclick="selectRoast(this, 'Ого, ты слишком добрая. Но я реально косякнул жестко.')">Просто запутался</button>
+            </div>
+            <p class="feedback-text" id="step3Feedback"></p>
+            <button class="btn primary-btn hidden" id="step3Next" onclick="nextStep(4)">Принято, идем дальше</button>
+        </section>
 
-  <script src="script.js"></script>
+        <section class="step" id="step4">
+            <div class="step-tag">Этап 4 / 6 — Настройка фокуса</div>
+            <h2>Наведи резкость на то, что реально важно</h2>
+            <p class="desc">Потяни ползунок до конца вправо, чтобы убрать весь левый шум и оставить только нормальную суть.</p>
+            <div class="blur-box">
+                <p id="blurText" class="blurred-message">
+                    Ты мне реально нужна. Не как запасной вариант, не просто по приколу и не на один раз. Мне надоело бегать и делать вид, что мне похуй. С тобой мне лучше всего, и я больше не хочу тебя терять.
+                </p>
+            </div>
+            <div class="slider-container">
+                <input type="range" min="0" max="100" value="0" class="custom-slider" id="focusSlider">
+                <div class="slider-labels">
+                    <span>Туман и отмазки</span>
+                    <span>100% честности</span>
+                </div>
+            </div>
+            <button class="btn primary-btn hidden" id="step4Next" onclick="nextStep(5)">Увидел, дальше</button>
+        </section>
+
+        <section class="step" id="step5">
+            <div class="step-tag">Этап 5 / 6 — Новые правила</div>
+            <h2>Подтверди, что закрываем старую тему</h2>
+            <p class="desc">Зажми и держи кнопку 2 секунды, чтобы зафиксировать: вся старая дичь в прошлом, больше никаких игр в «просто друзей».</p>
+            <div class="hold-wrapper">
+                <button class="hold-btn" id="holdBtn">
+                    <span class="hold-fill" id="holdFill"></span>
+                    <span class="hold-label" id="holdLabel">Удерживай меня</span>
+                </button>
+            </div>
+            <p class="feedback-text" id="step5Feedback"></p>
+        </section>
+
+        <section class="step" id="step6">
+            <div class="step-tag">Финал — Без вариантов</div>
+            <h2>Давай уже нормально встречаться?</h2>
+            <p class="desc">Официально. Без всякой херни, без левых людей, без статуса «любовница» или «просто знакомая». Только ты и я. Ну так что?</p>
+            
+            <div class="decision-arena" id="decisionArena">
+                <button class="btn yes-btn" id="yesBtn" onclick="acceptProposal()">Да, давай</button>
+                <button class="btn no-btn" id="noBtn">Нет</button>
+            </div>
+            <p class="taunt-text" id="tauntText"></p>
+        </section>
+
+        <section class="step" id="step7">
+            <div class="celebration-icon">❤️‍🔥</div>
+            <h2>Ну всё, теперь официально.</h2>
+            <p class="subtitle">Я не подведу. Нажми на кнопку ниже, выбери меня в Телеге и отправь готовый ответ, чтобы я точно знал, что ты дошла до конца.</p>
+            <a href="#" id="tgShareBtn" class="btn tg-btn">Отправить ответ в Telegram</a>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>

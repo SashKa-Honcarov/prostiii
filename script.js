@@ -1,257 +1,221 @@
-const TG_MESSAGE = 'Ладно, я посмотрела твой сайт. Давай без детского сада, я согласна 🙂';
+const totalSteps = 7;
+let currentStep = 0;
 
-const TOTAL_STEPS = 6;
-const bgContainer = document.getElementById('floatingBg');
-const bgEmojis = ['💖', '🌸', '✨', '🔥', '🖤', '🍓', '💕', '⚡'];
-
-function spawnBgParticle() {
-  const el = document.createElement('div');
-  el.className = 'bg-particle';
-  el.textContent = bgEmojis[Math.floor(Math.random() * bgEmojis.length)];
-  el.style.left = Math.random() * 100 + 'vw';
-  el.style.fontSize = (16 + Math.random() * 14) + 'px';
-  const duration = 7 + Math.random() * 6;
-  el.style.animationDuration = duration + 's';
-  bgContainer.appendChild(el);
-  setTimeout(() => el.remove(), duration * 1000);
+function nextStep(stepNumber) {
+    document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+    const target = document.getElementById(`step${stepNumber}`);
+    if (target) {
+        target.classList.add('active');
+        currentStep = stepNumber;
+        updateProgress();
+    }
 }
 
-setInterval(spawnBgParticle, 700);
-
-function createTapSparkle(x, y, emoji = '✨') {
-  const s = document.createElement('div');
-  s.className = 'tap-sparkle';
-  s.textContent = emoji;
-  s.style.left = x + 'px';
-  s.style.top = y + 'px';
-  document.body.appendChild(s);
-  setTimeout(() => s.remove(), 800);
+function updateProgress() {
+    const percent = Math.min((currentStep / totalSteps) * 100, 100);
+    document.getElementById('progressBar').style.width = `${percent}%`;
 }
 
-let audioCtx = null;
-let isPlaying = false;
-let melodyTimer = null;
-
-const chords = [
-  [261.63, 329.63, 392.00, 493.88],
-  [220.00, 261.63, 329.63, 392.00],
-  [174.61, 220.00, 261.63, 349.23],
-  [196.00, 246.94, 293.66, 392.00]
+const timelineData = [
+    { id: 0, text: 'Давно знакомы, ты хотела отношений, а я морозился' },
+    { id: 1, text: 'Мутили по-всякому, но у меня была другая и мы «просто дружили»' },
+    { id: 2, text: 'Я расстался с бывшей, но всё равно тупил и не предлагал встречаться' },
+    { id: 3, text: 'Сказал херню, свалил к другой, меня бортанули и я вернулся к тебе' }
 ];
-let stepIndex = 0;
 
-function playWarmStep() {
-  if (!isPlaying || !audioCtx) return;
-  const chord = chords[Math.floor(stepIndex / 4) % chords.length];
-  const noteFreq = chord[stepIndex % 4];
-  const bassFreq = chord[0] / 2;
+let currentSlot = 0;
 
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = 'triangle';
-  osc.frequency.setValueAtTime(noteFreq, audioCtx.currentTime);
-
-  gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.12);
-  gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.3);
-
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start();
-  osc.stop(audioCtx.currentTime + 1.35);
-
-  if (stepIndex % 4 === 0) {
-    const bassOsc = audioCtx.createOscillator();
-    const bassGain = audioCtx.createGain();
-    bassOsc.type = 'sine';
-    bassOsc.frequency.setValueAtTime(bassFreq, audioCtx.currentTime);
-
-    bassGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    bassGain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.15);
-    bassGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.9);
-
-    bassOsc.connect(bassGain);
-    bassGain.connect(audioCtx.destination);
-    bassOsc.start();
-    bassOsc.stop(audioCtx.currentTime + 2.0);
-  }
-
-  stepIndex++;
+function initStep1() {
+    const optionsContainer = document.getElementById('timelineOptions');
+    const shuffled = [...timelineData].sort(() => Math.random() - 0.5);
+    shuffled.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'option-chip';
+        btn.textContent = item.text;
+        btn.onclick = () => handleTimelineClick(item, btn);
+        optionsContainer.appendChild(btn);
+    });
 }
 
-function toggleMusic(forceStart = false) {
-  const icon = document.getElementById('musicIcon');
-  const label = document.getElementById('musicLabel');
-
-  if (!audioCtx) {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    audioCtx = new AudioContext();
-  }
-
-  if (audioCtx.state === 'suspended') {
-    audioCtx.resume();
-  }
-
-  if (!isPlaying || forceStart) {
-    if (!isPlaying) {
-      isPlaying = true;
-      playWarmStep();
-      melodyTimer = setInterval(playWarmStep, 480);
-    }
-    icon.textContent = '🎵';
-    label.textContent = 'Музыка играет';
-  } else {
-    isPlaying = false;
-    clearInterval(melodyTimer);
-    icon.textContent = '🔇';
-    label.textContent = 'Включить музыку';
-  }
-}
-
-document.getElementById('musicBtn').addEventListener('click', () => toggleMusic(false));
-
-const progressBar = document.getElementById('progressBar');
-
-function goToStep(stepNumber) {
-  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
-  const target = document.getElementById('step' + stepNumber);
-  if (target) {
-    target.classList.add('active');
-    progressBar.style.width = (stepNumber / TOTAL_STEPS * 100) + '%';
-  }
-}
-
-document.getElementById('openEnvelope').addEventListener('click', (e) => {
-  createTapSparkle(e.clientX, e.clientY, '💌');
-  toggleMusic(true);
-  goToStep(2);
-});
-
-let lovePercent = 0;
-const catAvatar = document.getElementById('catAvatar');
-const loveFill = document.getElementById('loveFill');
-const loveText = document.getElementById('loveText');
-const nextToStep3 = document.getElementById('nextToStep3');
-
-catAvatar.addEventListener('click', (e) => {
-  if (lovePercent < 100) {
-    lovePercent += 20;
-    if (lovePercent > 100) lovePercent = 100;
-    loveFill.style.width = lovePercent + '%';
-    loveText.textContent = `Снятие напряжения: ${lovePercent}%`;
-
-    const clientX = e.clientX || e.touches?.[0]?.clientX || window.innerWidth / 2;
-    const clientY = e.clientY || e.touches?.[0]?.clientY || window.innerHeight / 2;
-    createTapSparkle(clientX, clientY, lovePercent === 100 ? '😎' : '✨');
-
-    if (lovePercent >= 60) {
-      catAvatar.textContent = '😸';
-    }
-    if (lovePercent === 100) {
-      catAvatar.textContent = '😎';
-      loveText.textContent = 'Попустило на 100%, погнали дальше';
-      nextToStep3.classList.remove('hidden');
-    }
-  }
-});
-
-document.getElementById('nextToStep3').addEventListener('click', () => goToStep(3));
-
-let remainingBubbles = 6;
-const bubbleCounter = document.getElementById('bubbleCounter');
-const nextToStep4 = document.getElementById('nextToStep4');
-
-document.querySelectorAll('.bubble').forEach(bubble => {
-  bubble.addEventListener('click', (e) => {
-    if (bubble.classList.contains('popped')) return;
-    bubble.classList.add('popped');
-    remainingBubbles--;
-    createTapSparkle(e.clientX, e.clientY, '💥');
-
-    if (remainingBubbles > 0) {
-      bubbleCounter.textContent = `Осталось лопнуть: ${remainingBubbles}`;
+function handleTimelineClick(item, btn) {
+    const feedback = document.getElementById('step1Feedback');
+    if (item.id === currentSlot) {
+        const slots = document.querySelectorAll('.slot');
+        slots[currentSlot].textContent = `${currentSlot + 1}. ${item.text}`;
+        slots[currentSlot].classList.add('filled');
+        btn.remove();
+        currentSlot++;
+        feedback.textContent = 'В точку.';
+        if (currentSlot === timelineData.length) {
+            feedback.textContent = 'Да, память у тебя отличная. Мне до сих пор стыдно за финал, но это факт.';
+            document.getElementById('step1Next').classList.remove('hidden');
+        }
     } else {
-      bubbleCounter.textContent = 'Минус весь этот бред';
-      nextToStep4.classList.remove('hidden');
+        btn.classList.add('shake');
+        feedback.textContent = 'Не, хронология хромает. Попробуй вспомнить, что было раньше.';
+        setTimeout(() => btn.classList.remove('shake'), 400);
     }
-  });
-});
-
-document.getElementById('nextToStep4').addEventListener('click', () => goToStep(4));
-
-let openedCoupons = 0;
-const nextToStep5 = document.getElementById('nextToStep5');
-
-function flipCoupon(el) {
-  if (!el.classList.contains('opened')) {
-    el.classList.add('opened');
-    openedCoupons++;
-    if (openedCoupons === 3) {
-      nextToStep5.classList.remove('hidden');
-    }
-  }
 }
 
-document.getElementById('nextToStep5').addEventListener('click', () => goToStep(5));
-
-const yesBtn = document.getElementById('yesBtn');
-const noBtn = document.getElementById('noBtn');
-const teaseText = document.getElementById('teaseText');
-
-let noClickCount = 0;
-let yesScale = 1;
-
-const teaseMessages = [
-  'Ну куда она дёргается',
-  'Я и так не уверен, не добивай',
-  'Хватит жать нет, жми левую',
-  'Почти свалила кнопка',
-  'Ладно, без обид, остаётся только «Да»'
+const trashItems = [
+    '«Мы просто друзья»',
+    'Мороз и игнор',
+    'Статус любовницы',
+    'Поиск кого-то на стороне',
+    'Тупые отмазки',
+    '«Ты мне не нужна»'
 ];
 
-function dodgeNoButton() {
-  noClickCount++;
-  yesScale += 0.22;
-  yesBtn.style.transform = `scale(${yesScale})`;
+let remainingTrash = trashItems.length;
 
-  if (noClickCount <= teaseMessages.length) {
-    teaseText.textContent = teaseMessages[noClickCount - 1];
-  }
-
-  if (noClickCount >= 5) {
-    noBtn.style.opacity = '0';
-    noBtn.style.pointerEvents = 'none';
-    noBtn.style.transform = 'scale(0)';
-    return;
-  }
-
-  const maxX = 95;
-  const maxY = 45;
-  const randX = (Math.random() * 2 - 1) * maxX;
-  const randY = (Math.random() * 2 - 1) * maxY;
-  const shrink = Math.max(0.55, 1 - noClickCount * 0.12);
-
-  noBtn.style.transform = `translate(${randX}px, ${randY}px) scale(${shrink})`;
+function initStep2() {
+    const grid = document.getElementById('trashGrid');
+    trashItems.forEach(label => {
+        const div = document.createElement('div');
+        div.className = 'trash-item';
+        div.textContent = label;
+        div.onclick = () => {
+            if (!div.classList.contains('destroyed')) {
+                div.classList.add('destroyed');
+                remainingTrash--;
+                document.getElementById('trashCount').textContent = remainingTrash;
+                if (remainingTrash === 0) {
+                    document.getElementById('step2Feedback').textContent = 'Мусор вынесен. Больше этой хуйни не будет.';
+                    document.getElementById('step2Next').classList.remove('hidden');
+                }
+            }
+        };
+        grid.appendChild(div);
+    });
 }
 
-noBtn.addEventListener('click', dodgeNoButton);
-noBtn.addEventListener('touchstart', (e) => {
-  e.preventDefault();
-  dodgeNoButton();
-}, { passive: false });
+function selectRoast(btn, reply) {
+    document.querySelectorAll('.roast-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.getElementById('step3Feedback').textContent = reply;
+    document.getElementById('step3Next').classList.remove('hidden');
+}
 
-yesBtn.addEventListener('click', () => {
-  goToStep(6);
-  for (let i = 0; i < 35; i++) {
-    setTimeout(() => {
-      const x = Math.random() * window.innerWidth;
-      const y = Math.random() * window.innerHeight;
-      createTapSparkle(x, y, bgEmojis[Math.floor(Math.random() * bgEmojis.length)]);
-    }, i * 60);
-  }
-});
+function initStep4() {
+    const slider = document.getElementById('focusSlider');
+    const blurText = document.getElementById('blurText');
+    const nextBtn = document.getElementById('step4Next');
 
-document.getElementById('sendTgBtn').addEventListener('click', () => {
-  const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(' ')}&text=${encodeURIComponent(TG_MESSAGE)}`;
-  window.open(shareUrl, '_blank', 'noopener,noreferrer');
+    slider.addEventListener('input', () => {
+        const val = Number(slider.value);
+        const blurAmount = Math.max(0, 8 - (val / 100) * 8);
+        blurText.style.filter = `blur(${blurAmount}px)`;
+        if (val >= 95) {
+            blurText.style.filter = 'blur(0px)';
+            nextBtn.classList.remove('hidden');
+        }
+    });
+}
+
+function initStep5() {
+    const holdBtn = document.getElementById('holdBtn');
+    const holdFill = document.getElementById('holdFill');
+    const holdLabel = document.getElementById('holdLabel');
+    const feedback = document.getElementById('step5Feedback');
+
+    let holdTimer = null;
+    let progress = 0;
+    const duration = 1800;
+    const interval = 20;
+
+    const startHold = (e) => {
+        e.preventDefault();
+        if (progress >= 100) return;
+        holdBtn.classList.add('filling');
+        holdLabel.textContent = 'Держи еще...';
+        holdTimer = setInterval(() => {
+            progress += (interval / duration) * 100;
+            holdFill.style.width = `${Math.min(progress, 100)}%`;
+            if (progress >= 100) {
+                clearInterval(holdTimer);
+                holdLabel.textContent = 'Зафиксировано!';
+                feedback.textContent = 'Красава. Теперь главный вопрос.';
+                setTimeout(() => nextStep(6), 650);
+            }
+        }, interval);
+    };
+
+    const stopHold = () => {
+        if (progress >= 100) return;
+        clearInterval(holdTimer);
+        progress = 0;
+        holdFill.style.width = '0%';
+        holdBtn.classList.remove('filling');
+        holdLabel.textContent = 'Удерживай меня';
+    };
+
+    holdBtn.addEventListener('mousedown', startHold);
+    holdBtn.addEventListener('touchstart', startHold, { passive: false });
+    window.addEventListener('mouseup', stopHold);
+    window.addEventListener('touchend', stopHold);
+}
+
+const taunts = [
+    'Не туда жмешь.',
+    'Эта кнопка сломана, сорян.',
+    'Даже не пытайся, я всё равно не отстану.',
+    'Хватит ломаться, ты же сама этого хотела.',
+    'Кнопка «Нет» ушла в отпуск.',
+    'Ну куда ты тыкаешь, жми красную!',
+    'Поздно давать заднюю.'
+];
+
+let dodgeCount = 0;
+
+function initStep6() {
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const arena = document.getElementById('decisionArena');
+    const tauntText = document.getElementById('tauntText');
+
+    const moveNoButton = (e) => {
+        if (e) e.preventDefault();
+        dodgeCount++;
+
+        const arenaRect = arena.getBoundingClientRect();
+        const btnRect = noBtn.getBoundingClientRect();
+
+        const maxX = Math.max(10, arenaRect.width - btnRect.width - 10);
+        const maxY = Math.max(10, arenaRect.height - btnRect.height - 10);
+
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = `${randomX}px`;
+        noBtn.style.top = `${randomY}px`;
+
+        const scale = Math.min(1 + dodgeCount * 0.16, 2.2);
+        yesBtn.style.transform = `scale(${scale})`;
+
+        tauntText.textContent = taunts[(dodgeCount - 1) % taunts.length];
+    };
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('touchstart', moveNoButton, { passive: false });
+    noBtn.addEventListener('click', moveNoButton);
+}
+
+function acceptProposal() {
+    const replyMessage = 'Ладно, уговорил, мудак) Давай встречаться, но без старой хуйни ❤️';
+    const encodedText = encodeURIComponent(replyMessage);
+    const tgUrl = `https://t.me/share/url?url=%20&text=${encodedText}`;
+
+    const tgBtn = document.getElementById('tgShareBtn');
+    tgBtn.href = tgUrl;
+
+    nextStep(7);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    initStep1();
+    initStep2();
+    initStep4();
+    initStep5();
+    initStep6();
 });
