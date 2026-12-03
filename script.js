@@ -202,7 +202,7 @@ function initStep6() {
 }
 
 function acceptProposal() {
-    const replyMessage = 'Ладно, уговорил, мудак) Давай встречаться, но без старой хуйни ❤️';
+    const replyMessage = ' ❤️';
     const encodedText = encodeURIComponent(replyMessage);
     const tgUrl = `https://t.me/share/url?url=%20&text=${encodedText}`;
 
